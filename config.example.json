@@ -1,0 +1,25 @@
+{
+  "user": "Your Name",
+  "shiftStart": "18:00",
+  "shiftEnd": "03:00",
+  "scanRoots": [
+    "%USERPROFILE%\\Desktop",
+    "%USERPROFILE%\\Documents",
+    "%USERPROFILE%\\Videos",
+    "D:\\",
+    "E:\\"
+  ],
+  "logDir": "%USERPROFILE%\\.eod\\logs",
+  "reportsDir": "%USERPROFILE%\\.eod\\reports",
+  "dataDir": "%USERPROFILE%\\.eod\\data",
+  "slackUserId": "UXXXXXXXX",
+  "friendlyApps": {
+    "Adobe Premiere Pro": "Premiere Pro",
+    "AfterFX": "After Effects",
+    "Photoshop": "Photoshop",
+    "Resolve": "DaVinci Resolve",
+    "chrome": "Chrome",
+    "msedge": "Edge",
+    "Code": "VS Code"
+  }
+}

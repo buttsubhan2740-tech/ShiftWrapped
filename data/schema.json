@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EOD Record",
+  "description": "One structured end-of-day record per shift/day. Stored as one JSON object per line in eod-history.jsonl. Designed for downstream agentic use and model training.",
+  "type": "object",
+  "required": ["date", "window", "type", "generatedAt", "summary"],
+  "properties": {
+    "date": { "type": "string", "description": "Shift-start date, YYYY-MM-DD" },
+    "window": { "type": "string", "description": "Human window, e.g. '2026-01-15 18:00 -> 2026-01-16 03:00'" },
+    "type": { "type": "string", "enum": ["shift", "fullday", "custom"] },
+    "generatedAt": { "type": "string", "description": "When the record was produced, YYYY-MM-DD HH:mm" },
+    "user": { "type": "string", "description": "Label for whose record this is (keep generic for shared data)" },
+    "activeAppMinutes": { "type": "number" },
+    "fileActiveMinutes": { "type": "number" },
+    "totalFiles": { "type": "number" },
+    "totalSizeMB": { "type": "number" },
+    "topProjects": { "type": "array", "items": { "type": "object", "properties": {
+      "project": { "type": "string" }, "files": { "type": "number" }, "sizeMB": { "type": "number" } } } },
+    "appUsage": { "type": "array", "items": { "type": "object", "properties": {
+      "app": { "type": "string" }, "minutes": { "type": "number" } } } },
+    "sessions": { "type": "array", "items": { "type": "object", "properties": {
+      "start": { "type": "string" }, "end": { "type": "string" }, "minutes": { "type": "number" } } } },
+    "slack": { "type": "object", "properties": {
+      "messageCount": { "type": "number" },
+      "clients": { "type": "array", "items": { "type": "string" } },
+      "highlights": { "type": "array", "items": { "type": "string" } } } },
+    "clickup": { "type": "object", "properties": {
+      "tasksCompleted": { "type": "number" }, "timeLoggedMin": { "type": "number" } } },
+    "summary": { "type": "string" },
+    "wins": { "type": "array", "items": { "type": "string" } },
+    "followUps": { "type": "array", "items": { "type": "string" } },
+    "reportFiles": { "type": "object", "properties": {
+      "md": { "type": "string" }, "docx": { "type": "string" } } }
+  }
+}
